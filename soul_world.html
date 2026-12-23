@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 soul world | 語音靈感與自我覺察手帳</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC 與 Noto Sans TC 營造日式手帳質感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF8F5',      // 溫潤米白紙張底色
+                        card: '#F3EFEA',       // 柔和暖米色卡片
+                        cardHover: '#EBE5DD',  // 卡片懸停色
+                        sage: '#7C9082',       // 靜謐鼠尾草綠
+                        sageDark: '#5E7064',   // 深鼠尾草綠
+                        terracotta: '#D48C70', // 溫暖陶土橘
+                        terracottaDark: '#B87256',
+                        ink: '#3A3835',        // 溫潤炭墨色文字
+                        inkLight: '#7A756E',   // 淺灰褐輔助文字
+                        line: '#E5DFD7',       // 手帳細線條色
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #3A3835;
+            font-family: 'Noto Sans TC', sans-serif;
+            /* 細微的紙張紋理質感 */
+            background-image: radial-gradient(#E5DFD7 0.6px, transparent 0.6px);
+            background-size: 20px 20px;
+        }
+
+        .font-serif-title {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 錄音時的呼吸光暈動畫 */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(212, 140, 112, 0.6);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 14px rgba(212, 140, 112, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(212, 140, 112, 0);
+            }
+        }
+
+        .recording-pulse {
+            animation: pulse-ring 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
+        }
+
+        /* 自訂優雅捲軸 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8D1C7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7C9082;
+        }
+
+        /* 日曆格子過渡效果 */
+        .calendar-day {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-ink">
+
+    <!-- 頂部通知氣泡 (取代 alert) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 頁首區塊：主題「我的 soul world」與日式小插圖 -->
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+        <div class="bg-paper/90 backdrop-blur-sm border border-line rounded-3xl px-5 py-4 sm:px-8 sm:py-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <!-- 左側品牌標題與手繪感日式插圖 -->
+            <div class="flex items-center gap-4">
+                <!-- 日式極簡小插圖：新月、星辰與一抹嫩葉 -->
+                <div class="w-12 h-12 rounded-2xl bg-card border border-line flex items-center justify-center shrink-0 shadow-inner">
+                    <svg class="w-8 h-8 text-sageDark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 柔和圓月弧線 -->
+                        <path d="M29 10C22.5 11.5 18 17.3 18 24.2C18 32.1 24.4 38.5 32.3 38.5C34.5 38.5 36.6 38 38.4 37.1C35.8 40.1 31.9 42 27.5 42C19.5 42 13 35.5 13 27.5C13 19.8 19 13.5 26.6 13C27.4 12 28.2 11 29 10Z" fill="#D48C70" fill-opacity="0.25" stroke="#D48C70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- 小植物嫩芽 -->
+                        <path d="M26 30C26 24 30 20 36 20C36 26 32 30 26 30Z" fill="#7C9082" fill-opacity="0.3" stroke="#5E7064" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26 30V35" stroke="#5E7064" stroke-width="1.6" stroke-linecap="round"/>
+                        <!-- 小星星點綴 -->
+                        <circle cx="34" cy="13" r="1.3" fill="#D48C70"/>
+                        <circle cx="14" cy="14" r="1" fill="#7C9082"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif-title text-2xl sm:text-3xl font-bold tracking-wide text-ink flex items-center gap-2">
+                        我的 soul world
+                    </h1>
+                    <p class="text-xs sm:text-sm text-inkLight mt-0.5 tracking-wider">
+                        把突然閃現的念頭說出來，溫柔地安放每一刻的自己
+                    </p>
+                </div>
+            </div>
+
+            <!-- 右側功能按鈕：彙整與匯出 -->
+            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+                <button onclick="openAiModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-sage text-white hover:bg-sageDark transition shadow-sm text-sm font-medium cursor-pointer">
+                    <!-- 閃耀靈感圖示 -->
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1" stroke-linecap="round"/>
+                    </svg>
+                    <span>彙整與梳理想法</span>
+                </button>
+                <button onclick="openExportModal()" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-card hover:bg-cardHover border border-line text-ink transition text-sm font-medium cursor-pointer" title="匯出紀錄">
+                    <svg class="w-4 h-4 text-inkLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="hidden md:inline">匯出</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區：左側/上方互動月曆 + 右側/下方當日語音錄製與紀錄 -->
+    <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-12 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- 區塊一：互動式日式月曆 (佔 7 欄) -->
+        <section class="lg:col-span-7 bg-paper border border-line rounded-3xl p-5 sm:p-6 shadow-sm">
+            <!-- 月曆頂部控制列 -->
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <h2 id="calendar-month-year" class="font-serif-title text-xl sm:text-2xl font-semibold text-ink">
+                        2026年 12月
+                    </h2>
+                    <button onclick="goToToday()" class="text-xs px-2.5 py-1 rounded-full bg-card hover:bg-cardHover border border-line text-inkLight hover:text-ink transition cursor-pointer">
+                        回到今天
+                    </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-card border border-transparent hover:border-line text-ink transition cursor-pointer" aria-label="上個月">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-card border border-transparent hover:border-line text-ink transition cursor-pointer" aria-label="下個月">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 星期標題列 -->
+            <div class="grid grid-cols-7 text-center mb-2">
+                <div class="text-xs font-medium text-terracotta py-1">日</div>
+                <div class="text-xs font-medium text-inkLight py-1">一</div>
+                <div class="text-xs font-medium text-inkLight py-1">二</div>
+                <div class="text-xs font-medium text-inkLight py-1">三</div>
+                <div class="text-xs font-medium text-inkLight py-1">四</div>
+                <div class="text-xs font-medium text-inkLight py-1">五</div>
+                <div class="text-xs font-medium text-sage py-1">六</div>
+            </div>
+
+            <!-- 日期網格 -->
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                <!-- 由 JS 動態生成日期格子 -->
+            </div>
+
+            <!-- 月曆底部圖例與小語 -->
+            <div class="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-2 text-xs text-inkLight">
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+                        <span>有靈感紀錄</span>
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full border-2 border-sage inline-block"></span>
+                        <span>今天</span>
+                    </span>
+                </div>
+                <div class="flex items-center gap-1.5 italic">
+                    <!-- 小茶杯插圖 -->
+                    <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v2M10 2v2M14 2v2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>點選任一日期，聆聽內在聲音</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊二：選定日期的語音錄製與當日紀錄區 (佔 5 欄) -->
+        <section class="lg:col-span-5 flex flex-col gap-5">
+            
+            <!-- 語音錄製與輸入卡片 -->
+            <div class="bg-card/80 border border-line rounded-3xl p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="text-xs text-sageDark font-medium tracking-wider uppercase">Selected Date</span>
+                        <h3 id="selected-date-display" class="font-serif-title text-lg sm:text-xl font-bold text-ink">
+                            2026年 12月 16日 (週三)
+                        </h3>
+                    </div>
+                    <!-- 心情/能量標籤選擇 -->
+                    <select id="entry-tag" class="text-xs bg-paper border border-line rounded-xl px-2.5 py-1.5 text-ink focus:outline-none focus:border-sage cursor-pointer">
+                        <option value="靈感閃現">✨ 靈感閃現</option>
+                        <option value="內在覺察">🌿 內在覺察</option>
+                        <option value="情緒波動">🌊 情緒波動</option>
+                        <option value="日常隨筆">🍵 日常隨筆</option>
+                    </select>
+                </div>
+
+                <!-- 語音錄製按鈕與即時狀態提示 -->
+                <div class="flex flex-col items-center justify-center py-3 my-1 bg-paper rounded-2xl border border-line/80">
+                    <button id="record-btn" onclick="toggleRecording()" class="w-16 h-16 rounded-full bg-terracotta hover:bg-terracottaDark text-white flex items-center justify-center shadow-md transition transform active:scale-95 cursor-pointer" aria-label="開始或停止錄音">
+                        <!-- 麥克風 SVG -->
+                        <svg id="mic-icon" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <!-- 停止方塊 SVG (錄音時顯示) -->
+                        <svg id="stop-icon" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12" rx="2"/>
+                        </svg>
+                    </button>
+                    <p id="record-status" class="text-xs text-inkLight mt-2.5 font-medium">
+                        點擊麥克風，把腦海裡的想法直接說出來
+                    </p>
+                    <p id="interim-text" class="text-xs text-terracottaDark italic mt-1 px-4 text-center min-h-[1rem]"></p>
+                </div>
+
+                <!-- 文字顯示與手動微調框 -->
+                <div class="mt-3">
+                    <textarea id="note-textarea" rows="4" placeholder="錄音轉換的文字會自動出現在這裡，你也可以直接打字補充或修改..." class="w-full bg-paper border border-line rounded-2xl p-3.5 text-sm text-ink placeholder-inkLight/60 focus:outline-none focus:border-sage transition resize-none leading-relaxed"></textarea>
+                </div>
+
+                <!-- 儲存按鈕列 -->
+                <div class="mt-3 flex items-center justify-between gap-2">
+                    <button onclick="clearTextarea()" class="text-xs text-inkLight hover:text-ink px-3 py-2 rounded-xl transition cursor-pointer">
+                        清空內容
+                    </button>
+                    <button onclick="saveEntry()" class="flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-ink hover:bg-ink/90 text-paper text-sm font-medium shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="17 21 17 13 7 13 7 21" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="7 3 7 8 15 8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>儲存這則念頭</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 當日已儲存的紀錄列表 -->
+            <div class="bg-paper border border-line rounded-3xl p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-serif-title text-base font-semibold text-ink flex items-center gap-2">
+                        <span>當日靈感足跡</span>
+                        <span id="daily-count-badge" class="text-xs font-sans bg-card px-2 py-0.5 rounded-full text-inkLight border border-line">0</span>
+                    </h4>
+                    <button onclick="openAiModal('day')" class="text-xs text-sageDark hover:underline flex items-center gap-1 cursor-pointer">
+                        <span>✨ 梳理這天的想法</span>
+                    </button>
+                </div>
+
+                <div id="entries-list" class="flex flex-col gap-3 max-h-[340px] overflow-y-auto pr-1">
+                    <!-- 由 JS 動態生成當日紀錄卡片 -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- 彈窗一：AI 靈感彙整與梳理想法 Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-ink/40 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+        <div class="bg-paper border border-line rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+            <!-- Modal 頁首 -->
+            <div class="px-6 py-4 bg-card border-b border-line flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-sage/20 text-sageDark flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="font-serif-title text-lg font-bold text-ink">soul world 靈感彙整與梳理</h3>
+                        <p class="text-xs text-inkLight">幫你從零散的語音念頭中，看見內在脈絡與核心方向</p>
+                    </div>
+                </div>
+                <button onclick="closeAiModal()" class="p-2 rounded-xl hover:bg-paper text-inkLight hover:text-ink transition cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal 內容區 -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-4">
+                <!-- 選擇彙整範圍 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-card/60 p-3.5 rounded-2xl border border-line">
+                    <div class="flex items-center gap-2">
+                        <label for="ai-range-select" class="text-xs font-medium text-ink">選擇彙整範圍：</label>
+                        <select id="ai-range-select" class="text-xs bg-paper border border-line rounded-xl px-3 py-1.5 text-ink focus:outline-none focus:border-sage cursor-pointer">
+                            <option value="day">選定日期當天</option>
+                            <option value="month" selected>目前檢視的整個月</option>
+                            <option value="all">所有歷史紀錄</option>
+                        </select>
+                    </div>
+                    <button id="run-ai-btn" onclick="generateAiSynthesis()" class="px-4 py-2 rounded-xl bg-sage hover:bg-sageDark text-white text-xs font-medium transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+                        <span>開始為我梳理</span>
+                    </button>
+                </div>
+
+                <!-- AI 梳理結果顯示區 -->
+                <div id="ai-result-container" class="bg-paper border border-line rounded-2xl p-5 min-h-[220px] text-sm text-ink leading-relaxed">
+                    <div class="flex flex-col items-center justify-center h-44 text-center text-inkLight">
+                        <svg class="w-10 h-10 text-sage/60 mb-2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14 34C14 26 20 20 28 20C28 28 22 34 14 34Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 34L10 38" stroke-linecap="round"/>
+                            <circle cx="33" cy="14" r="2"/>
+                        </svg>
+                        <p>選擇上方的時間範圍，點擊「開始為我梳理」</p>
+                        <p class="text-xs mt-1">我會溫柔地幫你整理出這段時間的核心主題與內在覺察。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗二：匯出資料 Modal -->
+    <div id="export-modal" class="fixed inset-0 bg-ink/40 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+        <div class="bg-paper border border-line rounded-3xl w-full max-w-md overflow-hidden shadow-xl">
+            <div class="px-6 py-4 bg-card border-b border-line flex items-center justify-between">
+                <h3 class="font-serif-title text-lg font-bold text-ink">匯出我的紀錄</h3>
+                <button onclick="closeExportModal()" class="p-2 rounded-xl hover:bg-paper text-inkLight hover:text-ink transition cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-xs text-inkLight leading-relaxed">
+                    你可以將所有錄音轉文字的紀錄匯出保存，方便放進 Notion、個人筆記本或進行長期回顧。
+                </p>
+
+                <div class="space-y-2.5">
+                    <button onclick="exportData('md')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-card hover:bg-cardHover border border-line transition text-left cursor-pointer">
+                        <div>
+                            <div class="text-sm font-medium text-ink">下載 Markdown 手帳檔 (.md)</div>
+                            <div class="text-xs text-inkLight">最適合匯入 Notion、Obsidian 等筆記軟體</div>
+                        </div>
+                        <span class="text-sageDark text-sm font-medium">下載 →</span>
+                    </button>
+
+                    <button onclick="exportData('txt')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-card hover:bg-cardHover border border-line transition text-left cursor-pointer">
+                        <div>
+                            <div class="text-sm font-medium text-ink">下載純文字檔 (.txt)</div>
+                            <div class="text-xs text-inkLight">任何手機或電腦都能直接開啟閱讀</div>
+                        </div>
+                        <span class="text-sageDark text-sm font-medium">下載 →</span>
+                    </button>
+
+                    <button onclick="copyAllToClipboard()" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-paper hover:bg-card border border-line transition text-left cursor-pointer">
+                        <div>
+                            <div class="text-sm font-medium text-ink">一鍵複製全部文字</div>
+                            <div class="text-xs text-inkLight">直接貼上到 Line Keep 或其他地方</div>
+                        </div>
+                        <span class="text-terracottaDark text-sm font-medium">複製</span>
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t border-line flex items-center justify-between text-xs text-inkLight">
+                    <span id="total-records-count">目前共有 0 則紀錄</span>
+                    <button onclick="resetSampleData()" class="text-inkLight hover:text-terracottaDark underline cursor-pointer">
+                        恢復範例資料
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 核心邏輯 -->
+    <script>
+        // ==========================================
+        // 1. 狀態與資料庫管理 (localStorage)
+        // ==========================================
+        const STORAGE_KEY = 'soul_world_entries_v1';
+        let entriesData = {}; // 格式: { "YYYY-MM-DD": [ { id, time, tag, text } ] }
+
+        // 日期狀態
+        const today = new Date();
+        let currentYear = today.getFullYear();
+        let currentMonth = today.getMonth(); // 0-11
+        let selectedDateStr = formatDateKey(today);
+
+        // 語音辨識狀態
+        let recognition = null;
+        let isRecording = false;
+        let finalTranscriptBuffer = '';
+
+        // 格式化日期為 YYYY-MM-DD
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // 顯示柔和的通知氣泡 (替代 alert)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-terracotta text-white' : 'bg-ink text-paper';
+            toast.className = `${bgColor} px-4 py-2.5 rounded-2xl shadow-md text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-0 opacity-100 pointer-events-auto`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 初始化載入資料 (若無資料則建立幾則貼近生活的範例，方便初次體驗)
+        function loadEntries() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    entriesData = JSON.parse(raw);
+                } catch (e) {
+                    entriesData = {};
+                }
+            } else {
+                seedInitialData();
+            }
+        }
+
+        function seedInitialData() {
+            const todayKey = formatDateKey(today);
+            const yesterday = new Date(today);
+            yesterday.setDate(today.getDate() - 1);
+            const yesterdayKey = formatDateKey(yesterday);
+
+            const threeDaysAgo = new Date(today);
+            threeDaysAgo.setDate(today.getDate() - 3);
+            const threeDaysAgoKey = formatDateKey(threeDaysAgo);
+
+            entriesData = {
+                [todayKey]: [
+                    {
+                        id: Date.now() - 10000,
+                        time: '10:15',
+                        tag: '靈感閃現',
+                        text: '突然想到，其實我不需要把所有技術都學會才開始做東西，只要把腦袋裡的畫面用說的講出來，讓 AI 當我的雙手就好！這樣壓力小好多。'
+                    }
+                ],
+                [yesterdayKey]: [
+                    {
+                        id: Date.now() - 86400000,
+                        time: '21:30',
+                        tag: '內在覺察',
+                        text: '今天下午又覺得有點低落，本來以為是工作方向沒進展，後來靜下來發現只是這兩天太累、能量耗盡了。先去泡杯熱茶休息，不急著做決定。'
+                    }
+                ],
+                [threeDaysAgoKey]: [
+                    {
+                        id: Date.now() - 259200000,
+                        time: '15:40',
+                        tag: '日常隨筆',
+                        text: '喜歡這種日式手帳的留白感，不用每天寫滿，有靈感的時候再回來記錄幾句話就好。'
+                    }
+                ]
+            };
+            saveToStorage();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entriesData));
+            updateTotalCount();
+        }
+
+        function resetSampleData() {
+            seedInitialData();
+            renderCalendar();
+            renderSelectedDateEntries();
+            closeExportModal();
+            showToast('已恢復範例靈感紀錄 ✨');
+        }
+
+        function updateTotalCount() {
+            let count = 0;
+            Object.values(entriesData).forEach(arr => count += arr.length);
+            const el = document.getElementById('total-records-count');
+            if (el) el.textContent = `目前共有 ${count} 則靈感紀錄`;
+        }
+
+        // ==========================================
+        // 2. 互動式月曆渲染邏輯
+        // ==========================================
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const monthYearTitle = document.getElementById('calendar-month-year');
+            grid.innerHTML = '';
+
+            monthYearTitle.textContent = `${currentYear}年 ${currentMonth + 1}月`;
+
+            const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const todayKey = formatDateKey(today);
+
+            // 填入月初空白格
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'h-12 sm:h-14 rounded-2xl';
+                grid.appendChild(emptyCell);
+            }
+
+            // 填入當月每一天
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateObj = new Date(currentYear, currentMonth, day);
+                const dateKey = formatDateKey(dateObj);
+                const hasEntries = entriesData[dateKey] && entriesData[dateKey].length > 0;
+                const isSelected = dateKey === selectedDateStr;
+                const isToday = dateKey === todayKey;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectDate(dateKey);
+
+                let baseClasses = 'calendar-day relative h-12 sm:h-14 rounded-2xl flex flex-col items-center justify-center cursor-pointer border ';
+                if (isSelected) {
+                    baseClasses += 'bg-sage text-white border-sageDark shadow-sm font-semibold';
+                } else if (isToday) {
+                    baseClasses += 'bg-paper text-ink border-2 border-sage font-semibold hover:bg-card';
+                } else {
+                    baseClasses += 'bg-paper/60 text-ink border-transparent hover:bg-card hover:border-line';
+                }
+
+                btn.className = baseClasses;
+
+                // 日期數字
+                const numSpan = document.createElement('span');
+                numSpan.className = 'text-sm sm:text-base';
+                numSpan.textContent = day;
+                btn.appendChild(numSpan);
+
+                // 若該日有紀錄，顯示可愛的陶土橘小圓點 / 印記
+                if (hasEntries) {
+                    const dotContainer = document.createElement('div');
+                    dotContainer.className = 'flex items-center gap-0.5 mt-1';
+                    const count = Math.min(entriesData[dateKey].length, 3);
+                    for (let c = 0; c < count; c++) {
+                        const dot = document.createElement('span');
+                        dot.className = `w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-paper' : 'bg-terracotta'}`;
+                        dotContainer.appendChild(dot);
+                    }
+                    btn.appendChild(dotContainer);
+                } else {
+                    const spacer = document.createElement('div');
+                    spacer.className = 'h-1.5 mt-1';
+                    btn.appendChild(spacer);
+                }
+
+                grid.appendChild(btn);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function goToToday() {
+            currentYear = today.getFullYear();
+            currentMonth = today.getMonth();
+            selectedDateStr = formatDateKey(today);
+            renderCalendar();
+            renderSelectedDateEntries();
+        }
+
+        function selectDate(dateKey) {
+            selectedDateStr = dateKey;
+            renderCalendar();
+            renderSelectedDateEntries();
+        }
+
+        // ==========================================
+        // 3. 語音轉文字 (Web Speech API)
+        // ==========================================
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                document.getElementById('record-status').textContent = '此瀏覽器不支援語音辨識，請直接下方輸入文字';
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'zh-TW';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                updateRecordingUI(true);
+            };
+
+            recognition.onresult = (event) => {
+                let interim = '';
+                let newlyFinalized = '';
+
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        newlyFinalized += event.results[i][0].transcript;
+                    } else {
+                        interim += event.results[i][0].transcript;
+                    }
+                }
+
+                if (newlyFinalized) {
+                    const textarea = document.getElementById('note-textarea');
+                    const currentVal = textarea.value;
+                    const separator = currentVal && !currentVal.endsWith('\n') && !currentVal.endsWith(' ') ? '，' : '';
+                    textarea.value = currentVal + separator + newlyFinalized;
+                }
+
+                document.getElementById('interim-text').textContent = interim ? `正在聆聽：「${interim}」` : '';
+            };
+
+            recognition.onerror = (event) => {
+                console.warn('Speech recognition error:', event.error);
+                isRecording = false;
+                updateRecordingUI(false);
+                if (event.error === 'not-allowed') {
+                    showToast('麥克風權限未開啟，請允許權限或直接用打字記錄喔！', 'error');
+                } else if (event.error !== 'aborted') {
+                    showToast('語音辨識暫停，你可以繼續補錄或手動編輯文字', 'info');
+                }
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                updateRecordingUI(false);
+                document.getElementById('interim-text').textContent = '';
+            };
+        }
+
+        function toggleRecording() {
+            if (!recognition) {
+                showToast('目前環境不支援麥克風錄音，請直接在下方文字框輸入念頭 ✍️', 'info');
+                document.getElementById('note-textarea').focus();
+                return;
+            }
+
+            if (isRecording) {
+                recognition.stop();
+            } else {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    recognition.stop();
+                }
+            }
+        }
+
+        function updateRecordingUI(recording) {
+            const btn = document.getElementById('record-btn');
+            const micIcon = document.getElementById('mic-icon');
+            const stopIcon = document.getElementById('stop-icon');
+            const statusText = document.getElementById('record-status');
+
+            if (recording) {
+                btn.classList.add('recording-pulse', 'bg-terracottaDark');
+                micIcon.classList.add('hidden');
+                stopIcon.classList.remove('hidden');
+                statusText.textContent = '正在傾聽你的想法... 說完請再按一次結束';
+                statusText.classList.add('text-terracottaDark');
+            } else {
+                btn.classList.remove('recording-pulse', 'bg-terracottaDark');
+                micIcon.classList.remove('hidden');
+                stopIcon.classList.add('hidden');
+                statusText.textContent = '點擊麥克風，把腦海裡的想法直接說出來';
+                statusText.classList.remove('text-terracottaDark');
+            }
+        }
+
+        // ==========================================
+        // 4. 當日紀錄的儲存、渲染與編輯刪除
+        // ==========================================
+        function renderSelectedDateEntries() {
+            const [y, m, d] = selectedDateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const weekDays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+            document.getElementById('selected-date-display').textContent = `${y}年 ${m}月 ${d}日 (${weekDays[dateObj.getDay()]})`;
+
+            const listContainer = document.getElementById('entries-list');
+            const badge = document.getElementById('daily-count-badge');
+            const dayEntries = entriesData[selectedDateStr] || [];
+
+            badge.textContent = dayEntries.length;
+            listContainer.innerHTML = '';
+
+            if (dayEntries.length === 0) {
+                // 日式留白空狀態插圖
+                listContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-8 text-center text-inkLight">
+                        <svg class="w-12 h-12 text-line mb-2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 36H36M16 36V22C16 17.5817 19.5817 14 24 14C28.4183 14 32 17.5817 32 22V36" stroke-linecap="round"/>
+                            <path d="M24 8V10M35 13L33.5 14.5M13 13L14.5 14.5" stroke-linecap="round"/>
+                        </svg>
+                        <p class="text-xs sm:text-sm">這天還是一張乾淨的紙頁</p>
+                        <p class="text-xs opacity-75 mt-1">隨時按下上方麥克風，留下你的靈感吧</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 依照時間新到舊排列顯示
+            dayEntries.slice().reverse().forEach(entry => {
+                const card = document.createElement('div');
+                card.className = 'bg-card/60 hover:bg-card border border-line rounded-2xl p-4 transition group';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs px-2 py-0.5 rounded-lg bg-paper border border-line text-ink font-medium">${entry.tag}</span>
+                            <span class="text-xs text-inkLight">${entry.time}</span>
+                        </div>
+                        <div class="flex items-center gap-1 opacity-80 sm:opacity-0 group-hover:opacity-100 transition">
+                            <button onclick="editEntry(${entry.id})" class="p-1.5 rounded-lg hover:bg-paper text-inkLight hover:text-ink text-xs cursor-pointer" title="編輯">
+                                編輯
+                            </button>
+                            <button onclick="deleteEntry(${entry.id})" class="p-1.5 rounded-lg hover:bg-paper text-inkLight hover:text-terracottaDark text-xs cursor-pointer" title="刪除">
+                                刪除
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm text-ink leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.text)}</p>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function saveEntry() {
+            if (isRecording && recognition) {
+                recognition.stop();
+            }
+
+            const textarea = document.getElementById('note-textarea');
+            const text = textarea.value.trim();
+            if (!text) {
+                showToast('請先錄音或輸入一點想法再儲存喔 🌿', 'info');
+                textarea.focus();
+                return;
+            }
+
+            const tag = document.getElementById('entry-tag').value;
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            if (!entriesData[selectedDateStr]) {
+                entriesData[selectedDateStr] = [];
+            }
+
+            entriesData[selectedDateStr].push({
+                id: Date.now(),
+                time: timeStr,
+                tag: tag,
+                text: text
+            });
+
+            saveToStorage();
+            textarea.value = '';
+            renderCalendar();
+            renderSelectedDateEntries();
+            showToast('已溫柔收進你的 soul world ✨');
+        }
+
+        function clearTextarea() {
+            document.getElementById('note-textarea').value = '';
+            document.getElementById('interim-text').textContent = '';
+        }
+
+        function deleteEntry(id) {
+            if (!entriesData[selectedDateStr]) return;
+            entriesData[selectedDateStr] = entriesData[selectedDateStr].filter(item => item.id !== id);
+            if (entriesData[selectedDateStr].length === 0) {
+                delete entriesData[selectedDateStr];
+            }
+            saveToStorage();
+            renderCalendar();
+            renderSelectedDateEntries();
+            showToast('已移除該則紀錄');
+        }
+
+        function editEntry(id) {
+            if (!entriesData[selectedDateStr]) return;
+            const target = entriesData[selectedDateStr].find(item => item.id === id);
+            if (!target) return;
+
+            // 將文字放回輸入框讓使用者修改，並移除舊的一筆
+            document.getElementById('note-textarea').value = target.text;
+            document.getElementById('entry-tag').value = target.tag;
+            deleteEntry(id);
+            document.getElementById('note-textarea').focus();
+            showToast('已載入上方編輯框，修改後按儲存即可');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+            });
+        }
+
+        // ==========================================
+        // 5. AI 靈感彙整與梳理想法 (Gemini API + 離線優雅備援)
+        // ==========================================
+        function openAiModal(defaultRange = null) {
+            if (defaultRange) {
+                document.getElementById('ai-range-select').value = defaultRange;
+            }
+            const modal = document.getElementById('ai-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAiModal() {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function getEntriesByRange(range) {
+            let collected = [];
+            if (range === 'day') {
+                const list = entriesData[selectedDateStr] || [];
+                list.forEach(item => collected.push({ date: selectedDateStr, ...item }));
+            } else if (range === 'month') {
+                const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+                Object.keys(entriesData).sort().forEach(dateKey => {
+                    if (dateKey.startsWith(prefix)) {
+                        entriesData[dateKey].forEach(item => collected.push({ date: dateKey, ...item }));
+                    }
+                });
+            } else {
+                Object.keys(entriesData).sort().forEach(dateKey => {
+                    entriesData[dateKey].forEach(item => collected.push({ date: dateKey, ...item }));
+                });
+            }
+            return collected;
+        }
+
+        async function generateAiSynthesis() {
+            const range = document.getElementById('ai-range-select').value;
+            const records = getEntriesByRange(range);
+            const resultBox = document.getElementById('ai-result-container');
+            const btn = document.getElementById('run-ai-btn');
+
+            if (records.length === 0) {
+                resultBox.innerHTML = `
+                    <div class="text-center py-10 text-inkLight">
+                        <p>這個時間範圍內還沒有紀錄喔！</p>
+                        <p class="text-xs mt-1">先在日曆上錄下幾則念頭，我就能幫你梳理出脈絡了。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 顯示載入中狀態
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+            resultBox.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-12 text-sageDark">
+                    <div class="w-8 h-8 border-2 border-sage border-t-transparent rounded-full animate-spin mb-3"></div>
+                    <p class="text-sm font-medium">正在溫柔閱讀你的 ${records.length} 則念頭，幫你梳理頭緒...</p>
+                </div>
+            `;
+
+            const formattedLogs = records.map(r => `- [${r.date} ${r.time}] (${r.tag}) ${r.text}`).join('\n');
+
+            const systemInstruction = `你是一位溫柔、富有洞察力的日式心靈手帳引導師，專門協助使用者梳理他們平時用語音錄下的零散想法。
+請用繁體中文、溫暖不說教的語氣，將使用者的紀錄整理成以下三個清晰的段落（使用純文字與項目符號，不要使用複雜的 Markdown 表格）：
+1. 【核心主題與關鍵字】：歸納這段時間反覆出現的念頭或關注焦點。
+2. 【內在狀態與情緒覺察】：溫柔地反映出你在這些文字背後的能量狀態、渴望或盲點。
+3. 【給你的下一步微小靈感】：提供 1 到 2 個輕鬆、無壓力、具體可嘗試的小行動。`;
+
+            const userQuery = `以下是我這段時間在「我的 soul world」錄下的想法紀錄，請幫我彙整並梳理：\n\n${formattedLogs}`;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] }
+                };
+
+                // 指數退避重試機制
+                let response = null;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+                }
+
+                if (!response || !response.ok) {
+                    throw new Error('API request failed');
+                }
+
+                const data = await response.json();
+                const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiText) {
+                    resultBox.innerHTML = `<div class="whitespace-pre-wrap leading-relaxed text-ink">${escapeHtml(aiText)}</div>`;
+                } else {
+                    throw new Error('Empty AI response');
+                }
+
+            } catch (error) {
+                // 若環境無網路或 API 暫時無法連線，提供本地端智慧摘要備援
+                const fallbackHtml = buildLocalFallbackSummary(records);
+                resultBox.innerHTML = fallbackHtml;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-60');
+            }
+        }
+
+        function buildLocalFallbackSummary(records) {
+            const tagCounts = {};
+            records.forEach(r => {
+                tagCounts[r.tag] = (tagCounts[r.tag] || 0) + 1;
+            });
+            const tagSummary = Object.entries(tagCounts).map(([k, v]) => `${k} (${v}則)`).join('、');
+
+            const highlights = records.slice(-3).map(r => `• [${r.date}] ${r.text}`).join('\n');
+
+            return `
+                <div class="space-y-3">
+                    <div class="p-3 rounded-xl bg-card border border-line text-xs text-inkLight">
+                        🌿 <strong>念頭能量分布：</strong> ${tagSummary}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sageDark mb-1">【近期靈感脈絡回顧】</h4>
+                        <p class="text-sm whitespace-pre-wrap leading-relaxed">${escapeHtml(highlights)}</p>
+                    </div>
+                    <div class="pt-2 border-t border-line text-xs text-inkLight leading-relaxed">
+                        💡 <strong>自我覺察小提醒：</strong><br>
+                        看著這些你親口說出的紀錄，試著問自己：「哪一句話唸出來的時候，讓我覺得胸口最放鬆、最有共鳴？」那就是你現階段最值得跟隨的方向。
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 6. 資料匯出與複製功能
+        // ==========================================
+        function openExportModal() {
+            updateTotalCount();
+            const modal = document.getElementById('export-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExportModal() {
+            const modal = document.getElementById('export-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function buildExportText(format = 'md') {
+            const sortedDates = Object.keys(entriesData).sort();
+            if (sortedDates.length === 0) return '';
+
+            let lines = [];
+            if (format === 'md') {
+                lines.push(`# 我的 soul world 靈感與覺察紀錄\n`);
+            } else {
+                lines.push(`=== 我的 soul world 靈感與覺察紀錄 ===\n`);
+            }
+
+            sortedDates.forEach(dateKey => {
+                if (format === 'md') {
+                    lines.push(`## ${dateKey}`);
+                } else {
+                    lines.push(`【${dateKey}】`);
+                }
+
+                entriesData[dateKey].forEach(item => {
+                    if (format === 'md') {
+                        lines.push(`- **${item.time}** \`${item.tag}\`：${item.text}`);
+                    } else {
+                        lines.push(`  [${item.time}] (${item.tag}) ${item.text}`);
+                    }
+                });
+                lines.push('');
+            });
+
+            return lines.join('\n');
+        }
+
+        function exportData(format) {
+            const content = buildExportText(format);
+            if (!content) {
+                showToast('目前還沒有任何紀錄可以匯出喔！', 'info');
+                return;
+            }
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateStamp = formatDateKey(new Date());
+            a.href = url;
+            a.download = `我的soul-world_${dateStamp}.${format}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast(`已成功匯出 .${format} 檔案 📥`);
+            closeExportModal();
+        }
+
+        function copyAllToClipboard() {
+            const content = buildExportText('txt');
+            if (!content) {
+                showToast('目前還沒有任何紀錄可以複製喔！', 'info');
+                return;
+            }
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = content;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製全部紀錄到剪貼簿 📋');
+                closeExportModal();
+            } catch (err) {
+                showToast('複製失敗，請改用下載檔案功能', 'error');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        // ==========================================
+        // 7. 啟動初始化
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadEntries();
+            initSpeechRecognition();
+            renderCalendar();
+            renderSelectedDateEntries();
+            updateTotalCount();
+        });
+    </script>
+</body>
+</html>
